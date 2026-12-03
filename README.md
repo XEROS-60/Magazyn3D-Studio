@@ -465,7 +465,7 @@ Nie jest wymagana znajomość programowania.
 
 ## Krok 1. Pobranie kreatora instalacji
 
-1. Pobierz [Kreator pierwszej instalacji](LINK_DO_KREATORA).
+1. Pobierz Kreator pierwszej instalacji.
 2. Zapisz pobrany plik ZIP na komputerze.
 3. Kliknij archiwum prawym przyciskiem myszy.
 4. Wybierz „Wyodrębnij wszystkie”.
@@ -534,9 +534,7 @@ Apps Script to usługa Google odpowiedzialna za komunikację pomiędzy magazynem
 10. Wklej skopiowany kod.
 11. Zapisz projekt.
 
-Jeżeli konfigurujesz magazyn ręcznie, użyj pliku:
-
-[Uniwersalny Apps Script](LINK_DO_APPS_SCRIPT)
+Jeżeli konfigurujesz magazyn ręcznie, użyj pliku Uniwersalny Apps Script
 
 Nie korzystaj z kodu zawierającego identyfikator arkusza innego użytkownika.
 
@@ -552,10 +550,6 @@ Nie korzystaj z kodu zawierającego identyfikator arkusza innego użytkownika.
 8. W górnej części edytora rozwiń listę dostępnych funkcji.
 9. Wybierz funkcję instalacyjną wskazaną przez kreator.
 10. Kliknij „Uruchom”.
-
-Alternatywnie kod pierwszej konfiguracji można pobrać tutaj:
-
-[Skrypt Start.gs](LINK_DO_START_GS)
 
 ## Krok 6. Autoryzacja uprawnień Google
 
@@ -825,10 +819,6 @@ Procedura powoduje wygenerowanie nowego kodu dostępu oraz unieważnienie poprze
 
 Token synchronizatora pozostaje bez zmian podczas standardowej procedury odzyskiwania samego kodu logowania.
 
-Dodatkowe materiały:
-
-[Instrukcja odzyskiwania kodu](LINK_DO_ODZYSKIWANIA)
-
 ---
 
 # 🔄 Aktualizacja Apps Script
@@ -859,11 +849,6 @@ Informacja o wymaganej aktualizacji zawsze powinna znajdować się w opisie konk
 Nie twórz nowego magazynu i nie uruchamiaj ponownie skryptu pierwszej konfiguracji.
 
 Aktualizacja istniejącego wdrożenia pozwala zachować dotychczasowy adres aplikacji internetowej.
-
-**Aktualny Apps Script:** 10.5.0
-
-[Pobierz Apps Script](LINK_DO_APPS_SCRIPT)
-
 ---
 
 # 🛠️ Menu serwisowe
