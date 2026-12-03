@@ -44,7 +44,7 @@ Projekt jest rozwijany z naciskiem na:
 |---|---|---|
 | Kreator pierwszej instalacji | Dla nowych użytkowników | [Pobierz kreator](https://github.com/XEROS-60/Magazyn3D-Studio/releases/download/v10.4.7/Magazyn3D_Dla_Uzytkownika_v10_4_7.zip) |
 | Najnowsza wersja Studio | Aktualizacja istniejącej instalacji | [Pobierz Studio](https://github.com/XEROS-60/Magazyn3D-Studio/releases/latest) |
-| Skrypt pierwszej konfiguracji do AppsScript | Przygotowanie nowego magazynu | [Pobierz Start.gs](https://github.com/XEROS-60/Magazyn3D-Studio/releases/download/v10.5.0/Magazyn3D_AppsScript_uniwersalny_10_5_0.gs) |
+| Skrypt pierwszej konfiguracji do AppsScript | Przygotowanie nowego magazynu | [Pobierz AppsScript](https://github.com/XEROS-60/Magazyn3D-Studio/releases/download/v10.5.0/Magazyn3D_AppsScript_uniwersalny_10_5_0.gs) |
 | Historia aktualizacji | Lista wszystkich wydań | [GitHub Releases](https://github.com/XEROS-60/Magazyn3D-Studio/releases) |
 
 > **Instalujesz program po raz pierwszy?** Pobierz kompletny kreator pierwszej instalacji. Zawiera on pliki niezbędne do przygotowania własnego magazynu. Nie musisz samodzielnie pobierać wszystkich pozostałych elementów.
