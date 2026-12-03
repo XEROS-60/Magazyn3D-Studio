@@ -1144,6 +1144,7 @@ Więcej czasu na drukowanie.
 ### ⭐ Jeżeli projekt jest dla Ciebie przydatny, zostaw gwiazdkę na GitHubie!
 
 **Autor projektu: XEROS-60**
+
 **Autor wykonuje "vibe coding", jeżeli widzisz jakieś zastrzeżenia, kieruj się do [Zgłaszanie błędów](https://github.com/XEROS-60/Magazyn3D-Studio/issues).**
 
 [Strona projektu](https://github.com/XEROS-60/Magazyn3D-Studio) | [Pobieranie](https://github.com/XEROS-60/Magazyn3D-Studio/releases) | [Zgłaszanie błędów](https://github.com/XEROS-60/Magazyn3D-Studio/issues)
