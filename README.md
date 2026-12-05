@@ -12,6 +12,14 @@ Magazyn filamentów i rozliczanie wydruków na Windows z własnym arkuszem Googl
 - Odejmuje zapas dopiero po końcowym zatwierdzeniu przez użytkownika. Przy ponowieniu synchronizacji sprawdza duplikaty i stan magazynu.
 - Oferuje kalkulator kosztów, historię operacji oraz kopie lokalne; kopie arkusza Google można włączyć osobno.
 - Sprawdza podpis Ed25519 i sumy SHA-256 paczki aktualizacyjnej przed instalacją.
+- Porównuje wersję Apps Script potwierdzoną przez magazyn Google z plikiem `.gs` w najnowszym wydaniu GitHub i pokazuje przypomnienie w Ustawieniach, gdy wdrożenie wymaga aktualizacji.
+- I wiele więcej!
+
+## Szacowany zapas filamentu
+
+Wyświetlona masa pozostałego filamentu jest **szacunkiem**, nie pomiarem wagi 1:1. Zużycie podane przez slicer lub drukarkę, resztki i straty materiału mogą różnić się od stanu faktycznego. Przed ważnym wydrukiem sprawdź szpulę fizycznie.
+
+Próg **Mały zapas** ustawiasz w arkuszu w `Ustawienia!B2` jako **procent masy nominalnej**, a nie liczbę gramów. Ustaw go tak, aby odpowiadał **co najmniej 10 g dla najmniejszej używanej szpuli**: `10 g / masa nominalna szpuli × 100%`. Dla szpuli 1 kg oznacza to minimum 1%, dla 250 g minimum 4%. Domyślne 20% już przekracza ten poziom. Wyższy próg daje większy margines na niedokładność szacowania.
 
 ## Drukarki w LAN
 
@@ -31,30 +39,23 @@ Rozpoznawanie modeli Anycubic sprawdzono na odpowiedziach testowych. Obsługa wy
 ## Wymagania
 
 - Windows 10 lub 11 x64 i Windows PowerShell 5.1.
-- Microsoft Edge WebView2 Runtime oraz pakiet Microsoft.Web.WebView2 **dokładnie 1.0.2903.40** `.nupkg` do instalacji ręcznej. To dwa różne składniki.
+- Microsoft Edge WebView2 Runtime. Instalator pobiera i sprawdza wymagane biblioteki Microsoft.Web.WebView2 1.0.2903.40. Jeżeli Runtime nie jest zainstalowany, pobierz go z [witryny Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/#download-section).
 - Własne konto Google i nowy arkusz Google Sheets, którego jesteś właścicielem. Arkusz ma zawierać tylko jedną pustą kartę; nie używaj istniejącego magazynu ani arkusza udostępnionego przez inną osobę.
 - Drukarka i komputer w tej samej sieci lokalnej do automatycznego odczytu wydruków. Drukarkę można dodać po pierwszym uruchomieniu.
 
-## Pierwsza instalacja bez kreatora
+## Pierwsza instalacja
 
 ### 1. Przygotuj pliki
 
-Z jednego wydania w **Releases** pobierz do jednego pustego folderu:
+Z wydania **10.5.28** w **Releases** pobierz podstawowy [Magazyn3D_Instalator_v10_5_28.zip](https://github.com/XEROS-60/Magazyn3D-Studio/releases/download/instalatorv10.5.28/Magazyn3D_Instalator_v10_5_28.zip) i rozpakuj całą paczkę do nowego folderu. Ten instalator służy do pierwszej instalacji; kolejne wersje pobierzesz już z poziomu Studio. W folderze znajdują się `INSTALUJ.cmd`, kod magazynu Google `Magazyn3D_AppsScript_uniwersalny_10_5_5.gs` oraz podpisana paczka Studio. Nie uruchamiaj `INSTALUJ.cmd` bez rozpakowania wszystkich plików. Instalacja odbywa się na Twoim zwykłym koncie Windows; nie wybieraj „Uruchom jako administrator”.
 
-| Plik | Rola |
-|---|---|
-| `Magazyn3D_Studio_v10_5_27.zip` | Program i narzędzia serwisowe |
-| `Magazyn3D_Studio_v10_5_27.zip.sig` | Podpis paczki |
-| `publisher-public.key` | Publiczny klucz weryfikacji |
-| `Magazyn3D_AppsScript_uniwersalny_10_5_4.gs` | Kod własnego magazynu Google |
+SHA-256 paczki instalacyjnej: `3c37374dd81395d6717aa85368ef3b6629195be9c1318bbf0884ba8d48066077`.
 
-Na stronie [Microsoft.Web.WebView2 1.0.2903.40 w NuGet](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2903.40) wybierz **Download package**. Plik w tym samym folderze musi nazywać się `microsoft.web.webview2.1.0.2903.40.nupkg`; jeśli przeglądarka nada inną nazwę, zmień ją przed instalacją. Osobno zainstaluj [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section), jeśli nie jest obecny. Wybierz instalator Evergreen dla Windows i poczekaj na jego zakończenie. Sam pakiet `.nupkg` nie instaluje Runtime.
-
-SHA-256 paczki ZIP: `42346931462FD615A16B4B66162FFDF38D5EA6B8A9E5466631FD4B90918B8EA6`. Odcisk SHA-256 zdekodowanego klucza publicznego: `ffcb74b10741196ce3d041301ecf227fb0eedddd53232d491a558f9be48c0654`. Jeżeli odciski się różnią, przerwij instalację.
+Instalator sprawdza SHA-256 paczki Studio (`3cddb3b34585a77b535a2e99fa267854a617d6b8efb1b7b1a38603b86b99837d`), jej podpis Ed25519 oraz podpisy bibliotek Microsoft. Biblioteki WebView2 pobierze automatycznie z NuGet. Jeżeli sieć blokuje pobieranie, możesz umieścić w tym samym folderze plik `microsoft.web.webview2.1.0.2903.40.nupkg` z [NuGet](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2903.40). Microsoft Edge WebView2 Runtime jest osobnym składnikiem; jeśli instalator zgłosi jego brak, zainstaluj go ze [strony Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/#download-section) i uruchom `INSTALUJ.cmd` ponownie.
 
 ### 2. Utwórz własny magazyn Google
 
-1. Na swoim koncie Google utwórz **nowy, pusty arkusz**. Otwórz w nim **Rozszerzenia → Apps Script**. Zastąp całą domyślną zawartość `Code.gs` kodem z pliku `Magazyn3D_AppsScript_uniwersalny_10_5_4.gs` i zapisz projekt. Nie wklejaj tego kodu do komórek arkusza.
+1. Na swoim koncie Google utwórz **nowy, pusty arkusz**. Otwórz w nim **Rozszerzenia → Apps Script**. Zastąp całą domyślną zawartość `Code.gs` kodem z pliku `Magazyn3D_AppsScript_uniwersalny_10_5_5.gs` i zapisz projekt. Nie wklejaj tego kodu do komórek arkusza.
 2. W edytorze Apps Script dodaj tymczasowy plik skryptu `Start.gs`, wklej poniższe funkcje i zapisz. To dzięki nim uruchomisz konfigurację z menu funkcji edytora:
 
    ```javascript
@@ -71,122 +72,19 @@ SHA-256 paczki ZIP: `42346931462FD615A16B4B66162FFDF38D5EA6B8A9E5466631FD4B90918
 
 ### 3. Zainstaluj Studio
 
-Otwórz folder z pobranymi plikami w Eksploratorze. W pasku adresu wpisz `powershell` i naciśnij Enter — otworzy się Windows PowerShell 5.1 w tym folderze. Wklej **cały** poniższy blok i naciśnij Enter. Uruchom go na czystym profilu Windows, bez uprawnień administratora. Podaj adres `/exec` z kroku 6 oraz klucz magazynu z kroku 3. Drukarkę dodaj dopiero po instalacji przyciskiem **Wyszukaj drukarki LAN**; program dobierze wtedy właściwy protokół.
+Po sprawdzeniu formularza Google otwórz rozpakowany folder i **kliknij dwukrotnie `INSTALUJ.cmd`**. W oknie instalatora podaj adres `/exec` z kroku 6 oraz 64 znakowy klucz magazynu z kroku 3. Instalator sam tworzy techniczny token synchronizacji i zapisuje go dla Twojego konta Windows. Nie trzeba zmieniać ustawień wykonywania PowerShell w systemie ani uruchamiać go jako administrator. Drukarkę dodaj po instalacji przez **Wyszukaj drukarki LAN**.
 
-```powershell
-$ErrorActionPreference = 'Stop'
-if (-not [Environment]::Is64BitOperatingSystem -or -not [Environment]::Is64BitProcess) {
-    throw 'Uruchom 64-bitowy Windows PowerShell na Windows x64.'
-}
-$source = (Get-Location).Path
-$zip = Join-Path $source 'Magazyn3D_Studio_v10_5_27.zip'
-$sig = "$zip.sig"
-$key = Join-Path $source 'publisher-public.key'
-$sdkPackage = Join-Path $source 'microsoft.web.webview2.1.0.2903.40.nupkg'
-foreach ($file in @($zip, $sig, $key, $sdkPackage)) {
-    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Brak pliku: $file" }
-}
-$expectedZip = '42346931462FD615A16B4B66162FFDF38D5EA6B8A9E5466631FD4B90918B8EA6'
-if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expectedZip) {
-    throw 'Niezgodny SHA-256 paczki Studio.'
-}
-$keyBytes = [Convert]::FromBase64String((Get-Content -LiteralPath $key -Raw).Trim())
-$sha = [Security.Cryptography.SHA256]::Create()
-try { $keyHash = [BitConverter]::ToString($sha.ComputeHash($keyBytes)).Replace('-', '').ToLowerInvariant() }
-finally { $sha.Dispose() }
-if ($keyHash -ne 'ffcb74b10741196ce3d041301ecf227fb0eedddd53232d491a558f9be48c0654') {
-    throw 'Niezgodny odcisk klucza publicznego.'
-}
-$root = Join-Path $env:LOCALAPPDATA 'Magazyn3D-K1C'
-if (Test-Path -LiteralPath $root) { throw 'Na tym koncie istnieje już folder Studio. Użyj aktualizacji albo osobnego profilu Windows.' }
-$webapp = (Read-Host 'Wklej adres własnego wdrożenia Apps Script /exec').Trim()
-if ($webapp -notmatch '^https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec$') { throw 'Nieprawidłowy adres /exec.' }
-$accessKey = Read-Host 'Wpisz klucz dostępu do magazynu Google' -AsSecureString
-if ($accessKey.Length -ne 64) { throw 'Klucz magazynu musi mieć 64 znaki.' }
-$work = Join-Path $env:TEMP ('Magazyn3D-Setup-' + [guid]::NewGuid().ToString('N'))
-try {
-    New-Item -ItemType Directory -Path $work | Out-Null
-    $packageDir = Join-Path $work 'program'
-    Expand-Archive -LiteralPath $zip -DestinationPath $packageDir
-    $exe = Join-Path $packageDir 'Magazyn3D.exe'
-    & $exe fresh-verify $zip $key
-    if ($LASTEXITCODE -ne 0) { throw 'Podpis pakietu Studio jest nieprawidłowy.' }
-    Copy-Item -LiteralPath $sdkPackage -Destination (Join-Path $work 'sdk.zip')
-    $sdkExtract = Join-Path $work 'sdk-package'
-    Expand-Archive -LiteralPath (Join-Path $work 'sdk.zip') -DestinationPath $sdkExtract
-    $sdk = Join-Path $work 'webview2'
-    New-Item -ItemType Directory -Path (Join-Path $sdk 'x64'), (Join-Path $sdk 'x86') | Out-Null
-    $files = @{
-        'lib/net462/Microsoft.Web.WebView2.Core.dll' = 'Microsoft.Web.WebView2.Core.dll'
-        'lib/net462/Microsoft.Web.WebView2.WinForms.dll' = 'Microsoft.Web.WebView2.WinForms.dll'
-        'runtimes/win-x64/native/WebView2Loader.dll' = 'x64/WebView2Loader.dll'
-        'runtimes/win-x86/native/WebView2Loader.dll' = 'x86/WebView2Loader.dll'
-    }
-    foreach ($entry in $files.GetEnumerator()) {
-        $from = Join-Path $sdkExtract $entry.Key
-        $to = Join-Path $sdk $entry.Value
-        Copy-Item -LiteralPath $from -Destination $to
-        $sign = Get-AuthenticodeSignature -LiteralPath $to
-        if ($sign.Status -ne 'Valid' -or $sign.SignerCertificate.Subject -notmatch '(^|,\s*)O=Microsoft Corporation(,|$)') {
-            throw "Nieprawidłowy podpis biblioteki Microsoft: $($entry.Value)"
-        }
-    }
-    $probe = @'
-$ErrorActionPreference = 'Stop'
-Add-Type -Path (Join-Path $env:M3_SDK_PROBE 'Microsoft.Web.WebView2.Core.dll')
-[Microsoft.Web.WebView2.Core.CoreWebView2Environment]::SetLoaderDllFolderPath((Join-Path $env:M3_SDK_PROBE 'x64'))
-if (-not [Microsoft.Web.WebView2.Core.CoreWebView2Environment]::GetAvailableBrowserVersionString($null)) {
-    throw 'Brak Microsoft Edge WebView2 Runtime.'
-}
-'@
-    $env:M3_SDK_PROBE = $sdk
-    try {
-        $check = & (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') -NoProfile -NonInteractive -Command $probe 2>&1
-        if ($LASTEXITCODE -ne 0) { throw 'Brak działającego Microsoft Edge WebView2 Runtime. Zainstaluj go ze strony Microsoft.' }
-    }
-    finally { Remove-Item Env:\M3_SDK_PROBE -ErrorAction SilentlyContinue }
-    . (Join-Path $packageDir 'system/Security.ps1')
-    $plainAccessKey = ([pscredential]::new('local', $accessKey)).GetNetworkCredential().Password
-    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    try { $syncToken = New-WarehousePairingToken $webapp $plainAccessKey }
-    finally { $plainAccessKey = $null }
-    $storedToken = ConvertTo-SecureString $syncToken -AsPlainText -Force
-    New-Item -ItemType Directory -Path $root | Out-Null
-    New-Item -ItemType File -Path (Join-Path $root 'starter-10.5.27.incomplete') | Out-Null
-    Copy-Item -LiteralPath $sdk -Destination (Join-Path $root 'webview2') -Recurse
-    $config = @{ webapp = $webapp; printer = ''; baseline = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
-    [IO.File]::WriteAllText((Join-Path $root 'config.json'), ($config | ConvertTo-Json -Compress), [Text.UTF8Encoding]::new($false))
-    [IO.File]::WriteAllText((Join-Path $root 'token.dpapi'), (ConvertFrom-SecureString $storedToken), [Text.Encoding]::ASCII)
-    & $exe fresh-install $zip $key
-    if ($LASTEXITCODE -ne 0) { throw 'Instalacja nie powiodła się. Zachowano dane do diagnostyki.' }
-    Remove-Item -LiteralPath (Join-Path $root 'starter-10.5.27.incomplete')
-    Write-Host 'Studio 10.5.27 zainstalowane. Otwórz skrót Magazyn 3D.' -ForegroundColor Green
-}
-finally {
-    if ($accessKey) { $accessKey.Dispose() }
-    if ($storedToken) { $storedToken.Dispose() }
-    $syncToken = $null
-    $tempRoot = [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
-    $workPath = [IO.Path]::GetFullPath($work)
-    if ($workPath.StartsWith($tempRoot, [StringComparison]::OrdinalIgnoreCase) -and
-        [IO.Path]::GetFileName($workPath) -match '^Magazyn3D-Setup-[a-f0-9]{32}$' -and
-        (Test-Path -LiteralPath $workPath)) {
-        Remove-Item -LiteralPath $workPath -Recurse -Force
-    }
-}
-```
+Sukcesem jest komunikat `Magazyn 3D Studio 10.5.28 jest gotowy` oraz skrót **Magazyn 3D** na pulpicie. Otwórz Studio i poczekaj na pierwszy potwierdzony odczyt Google; sam stan „oczekiwanie” tuż po starcie nie oznacza jeszcze błędu. Następnie wybierz **Ustawienia → Aktualizacja programu → Sprawdź aktualizacje**, aby pobrać nowsze wydanie, jeśli jest dostępne. **Ten sam klucz magazynu wpisujesz ponownie tylko przy otwieraniu formularza Google**. Dodaj próbny filament, odśwież magazyn i sprawdź zgodność z arkuszem. Następnie wyszukaj drukarkę w LAN. Przed rozliczeniem wydruku skontroluj przypisane filamenty oraz masy.
 
-Sukcesem jest komunikat `Studio 10.5.27 zainstalowane` oraz skrót **Magazyn 3D** na pulpicie. Otwórz Studio i poczekaj na pierwszy potwierdzony odczyt Google; sam stan „oczekiwanie” tuż po starcie nie oznacza jeszcze błędu. Lokalny pulpit korzysta z sekretu zapisanego przez Windows DPAPI. **Ten sam klucz magazynu wpisujesz ponownie tylko przy otwieraniu formularza Google**. Dodaj próbny filament, odśwież magazyn i sprawdź zgodność z arkuszem. Następnie wyszukaj drukarkę w LAN. Przed rozliczeniem rzeczywistego wydruku skontroluj przypisane filamenty oraz masy.
-
-Jeśli skrypt przerwie się przed komunikatem sukcesu, zapisz komunikat błędu. Może pozostać częściowy folder `%LOCALAPPDATA%\Magazyn3D-K1C`; ponowne wklejenie bloku celowo zatrzyma się, żeby nie nadpisać danych. Nie usuwaj tego folderu w ciemno. Po ustaleniu przyczyny przenieś go do kopii zapasowej tylko wtedy, gdy jest to nowa, niedokończona instalacja bez Twoich danych, i ponów instalację na czystym profilu. Jeśli Google nie potwierdzi parowania, sprawdź klucz, adres `/exec`, wdrożenie Apps Script 10.5.4 i komórkę `Ustawienia!B4`.
-
-Jeżeli ochrona Windows zatrzyma paczkę lub EXE, przerwij instalację i zgłoś wykrycie autorowi. Nie wyłączaj ochrony ani nie dodawaj wyjątku w ciemno. Podpis Ed25519 chroni paczkę aktualizacyjną; plik EXE nie ma podpisu Windows Authenticode.
+Jeśli instalator zgłosi błąd, okno pozostanie otwarte do naciśnięcia klawisza. Zapisz dokładny komunikat. Częściowy folder `%LOCALAPPDATA%\Magazyn3D-K1C` może pozostać; instalator nie nadpisze istniejących danych. Nie usuwaj go bez sprawdzenia zawartości. Jeśli Google nie potwierdzi parowania, sprawdź klucz, adres `/exec`, wdrożenie Apps Script i komórkę `Ustawienia!B4`. Jeżeli ochrona Windows zatrzyma paczkę lub EXE, zgłoś wykrycie; plik EXE nie ma podpisu Windows Authenticode.
 
 ## Aktualizacja istniejącej instalacji
 
-Przed aktualizacją wklej kod Apps Script 10.5.4 do **istniejącego** projektu. W **Wdróż → Zarządzaj wdrożeniami** edytuj dotychczasowe wdrożenie aplikacji internetowej, wybierz nową wersję kodu i zatwierdź; w ten sposób zachowasz dotychczasowy adres `/exec` zapisany w arkuszu i Studio. Nie twórz drugiego magazynu. Dotychczasowy token pozostanie ważny; nowe parowanie komputera będzie używać klucza magazynu. Potem pobierz podpisany ZIP Studio i plik `.zip.sig` z tego samego wydania. Uruchom `SERWIS.cmd` w istniejącej instalacji, wybierz instalację podpisanego ZIP, wskaż paczkę i potwierdź. Program zachowuje lokalną konfigurację, token oraz kolejkę. Przed zmianą zrób kopię arkusza Google. Nie podmieniaj ręcznie pojedynczych plików w folderze programu.
+Podstawowego instalatora użyj tylko raz. Przy kolejnych wydaniach otwórz **Ustawienia → Aktualizacja programu → Sprawdź aktualizacje**. Studio sprawdzi najnowsze wydanie GitHub, pobierze podpisany pakiet aktualizacji i poprosi o potwierdzenie instalacji. Program zachowuje lokalną konfigurację, token oraz kolejkę. Przed zmianą zrób kopię arkusza Google. Nie podmieniaj ręcznie pojedynczych plików w folderze programu.
 
-Jeżeli okno Studio nie działa, użyj `SERWIS.cmd`. Opcja 3 sprawdza aktualizacje z GitHub bez uruchamiania okna; opcja 4 pokazuje wynik. Jeśli wydanie nie jest jeszcze na GitHub, opcja 1 pozwala wskazać pobrany podpisany ZIP.
+Jeśli Studio pokaże ostrzeżenie o starszym Apps Script, pobierz plik `.gs` z najnowszego wydania i wklej jego kod do **istniejącego** projektu. W **Wdróż → Zarządzaj wdrożeniami** edytuj dotychczasowe wdrożenie aplikacji internetowej, wybierz nową wersję kodu i zatwierdź. Zachowasz dotychczasowy adres `/exec` zapisany w arkuszu i Studio. Nie twórz drugiego magazynu.
+
+Jeżeli okno Studio nie działa, użyj `SERWIS.cmd`. Opcja 3 sprawdza aktualizacje z GitHub bez uruchamiania okna; opcja 4 pokazuje wynik. Jeśli wydanie nie jest jeszcze na GitHub, opcja 1 pozwala wskazać pobrany podpisany ZIP. Plik `.zip.sig` z tego samego wydania umieść obok ZIP.
 
 ## Połączone komputery i wymiana sekretu
 
@@ -195,7 +93,7 @@ W **Ustawienia → Bezpieczeństwo → Komputery** podaj klucz magazynu Google, 
 ## Przywrócenie po awarii komputera
 
 1. Skopiuj folder wybranej **lokalnej kopii** z poprzedniego komputera na nośnik, który nie jest częścią uszkodzonego dysku. W Studio znajdziesz go przez **Ustawienia → Kopie zapasowe → Otwórz**. Kopia zawiera prywatne dane i zaszyfrowany sekret, więc przechowuj ją prywatnie. Jeśli nie masz już kopii lokalnej, sam arkusz Google nie odtworzy niewysłanej kolejki wydruków.
-2. Na nowym profilu Windows **nie twórz drugiego arkusza** i nie uruchamiaj `pierwszaKonfiguracja`. W istniejącym projekcie Apps Script zaktualizuj kod do 10.5.4 i edytuj dotychczasowe wdrożenie, zachowując adres `/exec`. Pobierz pliki z kroku 1, a następnie wykonaj **tylko krok 3: Zainstaluj Studio**, podając adres tego samego wdrożenia i klucz magazynu. Instalacja utworzy nowy sekret synchronizacji. Otwórz Studio, potwierdź dostęp do Google i zamknij okno Studio.
+2. Na nowym profilu Windows **nie twórz drugiego arkusza** i nie uruchamiaj `pierwszaKonfiguracja`. W istniejącym projekcie Apps Script zaktualizuj kod do 10.5.5 i edytuj dotychczasowe wdrożenie, zachowując adres `/exec`. Pobierz pliki z kroku 1, a następnie wykonaj **tylko krok 3: Zainstaluj Studio**, podając adres tego samego wdrożenia i klucz magazynu. Instalacja utworzy nowy sekret synchronizacji. Otwórz Studio, potwierdź dostęp do Google i zamknij okno Studio.
 3. Uruchom `SERWIS.cmd` w nowej instalacji, wybierz **12 Przywróć kopię lokalną na nowym komputerze**, wklej pełną ścieżkę folderu wybranej kopii i przeczytaj wynik kontroli. Wpisz `ODTWORZ` dopiero po upewnieniu się, że wskazano właściwy folder.
 4. Serwis przywróci lokalną kolejkę, historię wysłanych zadań, przypisania i ustawienia konserwacji. Zachowa nowy sekret DPAPI oraz bieżącą konfigurację Google; nie przeniesie starego cache ani adresów drukarek. Po restarcie sprawdź status Google i oczekujące wydruki, a drukarki wyszukaj ponownie w LAN.
 
@@ -207,6 +105,6 @@ Otwórz `sync.log` w lokalnym katalogu Studio. Jeśli pojawia się „Najpierw s
 
 ## Bezpieczeństwo i prywatność
 
-Arkusz i wdrożenie Apps Script należą do użytkownika. Token synchronizatora jest szyfrowany przez Windows DPAPI na jego koncie. Nie udostępniaj klucza dostępu ani sekretu synchronizacji w zgłoszeniach błędów. `publisher-public.key` służy do sprawdzenia podpisu pobranej paczki.
+Arkusz i wdrożenie Apps Script należą do użytkownika. Token synchronizatora jest szyfrowany przez Windows DPAPI na jego koncie. Nie udostępniaj klucza dostępu ani sekretu synchronizacji w zgłoszeniach błędów. Paczka instalacyjna sprawdza podpis pobranego programu.
 
 Jeżeli zgłaszasz błąd w **Issues**, podaj wersję Studio i Apps Script, model i wersję oprogramowania drukarki, opis czynności oraz fragment logu po usunięciu prywatnych danych.
