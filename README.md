@@ -6,6 +6,7 @@ Magazyn filamentów i rozliczanie wydruków na Windows z własnym arkuszem Googl
 
 - Prowadzi karty filamentów, szpul, cen, zakupów, konserwacji i statystyk.
 - Pokazuje zdjęcia filamentów z arkusza albo dopasowane kolorystycznie ikony szpul. Umożliwia szybkie dodawanie materiału, zapisywanie zużycia i sprawdzanie niskiego zapasu.
+- Przy uruchomieniu i zmianach widoków używa krótkich animacji. W Ustawieniach można wyłączyć animacje interfejsu; sygnały stanu logo działają niezależnie.
 - Przy każdej karcie pokazuje, kiedy wykonano ostatnią inwentaryzację i czy stan opiera się na ważeniu, masie nominalnej zamkniętej szpuli, czy jest już szacunkiem po kolejnych operacjach.
 - Zapisuje zakończone wydruki do kolejki lokalnej, również gdy Google jest chwilowo niedostępne.
 - Pokazuje drukarki dostępne w sieci LAN i dostępne na nich dane o wydrukach.
