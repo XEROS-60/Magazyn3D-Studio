@@ -996,11 +996,13 @@ Magazyn 3D Studio jest niezależnym projektem i nie jest oficjalnym oprogramowan
 
 Program jest aktywnie rozwijany. Niektóre funkcje mogą wymagać dodatkowych testów w rzeczywistych środowiskach użytkowników.
 
-Dokładność rozliczeń materiałowych zależy między innymi od danych udostępnianych przez drukarkę, poprawności profilu filamentu oraz wartości jego średnicy i gęstości.
+Dokładność rozliczeń materiałowych zależy między innymi od danych udostępnianych przez drukarkę, poprawności profilu filamentu oraz wartości jego średnicy i gęstości. Wyliczenia mogą być nieidealne, więc ustaw próg MINIMUM zapasu na >=10% !
 
 Zalecane jest regularne wykonywanie kopii zapasowych magazynu oraz sprawdzanie poprawności stanów materiałowych.
 
 Warunki licencji i dystrybucji określa autor projektu.
+
+Jeżeli program po aktualizacji się nie uruchamia skorzystaj z pliku SERWIS, w którym możesz przywrócić ostatnią aktualizacje, lub pobierz starszą wersje programu (o wersję starszą od najnowszej), i zainstaluj wspomnianym plikiem.
 
 ---
 
