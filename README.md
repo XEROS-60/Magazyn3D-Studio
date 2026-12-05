@@ -6,14 +6,16 @@ Magazyn filamentów i rozliczanie wydruków na Windows z własnym arkuszem Googl
 
 - Prowadzi karty filamentów, szpul, cen, zakupów, konserwacji i statystyk.
 - Pokazuje zdjęcia filamentów z arkusza albo dopasowane kolorystycznie ikony szpul. Umożliwia szybkie dodawanie materiału, zapisywanie zużycia i sprawdzanie niskiego zapasu.
+- Przy każdej karcie pokazuje, kiedy wykonano ostatnią inwentaryzację i czy stan opiera się na ważeniu, masie nominalnej zamkniętej szpuli, czy jest już szacunkiem po kolejnych operacjach.
 - Zapisuje zakończone wydruki do kolejki lokalnej, również gdy Google jest chwilowo niedostępne.
 - Pokazuje drukarki dostępne w sieci LAN i dostępne na nich dane o wydrukach.
 - Wiąże wydruk z konkretną drukarką. Gdy użyto kilku filamentów, pozwala wskazać kartę i masę każdego z nich.
 - Odejmuje zapas dopiero po końcowym zatwierdzeniu przez użytkownika. Przy ponowieniu synchronizacji sprawdza duplikaty i stan magazynu.
 - Oferuje kalkulator kosztów, historię operacji oraz kopie lokalne; kopie arkusza Google można włączyć osobno.
 - Sprawdza podpis Ed25519 i sumy SHA-256 paczki aktualizacyjnej przed instalacją.
+- Przy kolejnych aktualizacjach sprawdza start zasobnika, okna Studio i synchronizatora. Gdy nowa wersja nie wystartuje, próbuje automatycznie przywrócić poprzedni podpisany program, zachowując dane. Ochrona działa od aktualizacji wykonywanych przez już zainstalowaną wersję 10.5.29.
+- W Ustawieniach pokazuje diagnostykę Google, drukarki, slicera i kolejki oraz pozwala ręcznie ponowić odczyt.
 - Porównuje wersję Apps Script potwierdzoną przez magazyn Google z plikiem `.gs` w najnowszym wydaniu GitHub i pokazuje przypomnienie w Ustawieniach, gdy wdrożenie wymaga aktualizacji.
-- I wiele więcej!
 
 ## Szacowany zapas filamentu
 
