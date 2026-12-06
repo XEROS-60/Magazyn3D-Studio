@@ -6,7 +6,7 @@ Magazyn filamentów i rozliczanie wydruków na Windows z własnym arkuszem Googl
 
 - Prowadzi karty filamentów, szpul, cen, zakupów, konserwacji i statystyk.
 - Pokazuje zdjęcia filamentów z arkusza albo dopasowane kolorystycznie ikony szpul. Umożliwia szybkie dodawanie materiału, zapisywanie zużycia i sprawdzanie niskiego zapasu.
-- Przy uruchomieniu i zmianach widoków używa krótkich animacji. W Ustawieniach można wyłączyć animacje interfejsu; sygnały stanu logo działają niezależnie.
+- Ekran startowy pojawia się przed menu i pokazuje stan połączeń z Google i drukarką przez maksymalnie 20 sekund. Na ekranie przelatują przestrzenne szpule w kolorach z lokalnej kopii magazynu. Pierwsze otwarcie na danym profilu pomija ekran startowy. W **Ustawienia → Interfejs i wydajność** można wyłączyć animacje startu i interfejsu. Sygnały stanu logo działają niezależnie.
 - Przy każdej karcie pokazuje, kiedy wykonano ostatnią inwentaryzację i czy stan opiera się na ważeniu, masie nominalnej zamkniętej szpuli, czy jest już szacunkiem po kolejnych operacjach.
 - Zapisuje zakończone wydruki do kolejki lokalnej, również gdy Google jest chwilowo niedostępne.
 - Pokazuje drukarki dostępne w sieci LAN i dostępne na nich dane o wydrukach.
@@ -16,6 +16,11 @@ Magazyn filamentów i rozliczanie wydruków na Windows z własnym arkuszem Googl
 - Sprawdza podpis Ed25519 i sumy SHA-256 paczki aktualizacyjnej przed instalacją.
 - Przy kolejnych aktualizacjach sprawdza start zasobnika, okna Studio i synchronizatora. Gdy nowa wersja nie wystartuje, próbuje automatycznie przywrócić poprzedni podpisany program, zachowując dane. Ochrona działa od aktualizacji wykonywanych przez już zainstalowaną wersję 10.5.29.
 - W Ustawieniach pokazuje diagnostykę Google, drukarki, slicera i kolejki oraz pozwala ręcznie ponowić odczyt.
+- Pokazuje przewidywany zapas dla slotów, jeśli aktywny wydruk udostępnia masy w swoim G-code. Kaseta lub drukarka może raportować tylko łączną masę. Wtedy Studio pokazuje dostępne dane i pozwala przypisać filamenty przy rozliczeniu.
+- W widoku **Wydruki / rozliczenia → Historia i koszty** można filtrować rozliczone wydruki. Koszt filamentu jest przeliczany według aktualnej ceny w magazynie.
+- W widoku **Plan i projekty** można rezerwować filament, sprawdzać braki i dostępne zamienniki oraz przypisywać wydruki do wspólnych projektów. Plan i projekty są zapisane lokalnie dla danego magazynu. Rezerwacje same nie zmieniają stanu w arkuszu.
+- **Eksport do Excela** w katalogu szpul i w planie zapisuje lokalny plik `.xlsx` z danymi magazynu, szpul, rezerwacji, zakupów, projektów i historii. W zakładce **Inwentaryzacja** można wpisać masy netto ze spisu i zobaczyć różnice. Zapisane dane stanowią migawkę, a edycja pliku nie modyfikuje magazynu Google.
+- W Ustawieniach można sprawdzić, czy ostatnia kopia lokalna jest czytelna i czy jej pliki mają zgodne sumy kontrolne. Przed odtworzeniem w pustej instalacji pojawia się podgląd grup danych.
 - Porównuje wersję Apps Script potwierdzoną przez magazyn Google z plikiem `.gs` w najnowszym wydaniu GitHub i pokazuje przypomnienie w Ustawieniach, gdy wdrożenie wymaga aktualizacji.
 
 ## Szacowany zapas filamentu
@@ -26,18 +31,26 @@ Próg **Mały zapas** ustawiasz w arkuszu w `Ustawienia!B2` jako **procent masy 
 
 ## Drukarki w LAN
 
-W **Ustawienia → Informacje o drukarce → Wyszukaj drukarki LAN** program szuka urządzeń w lokalnych podsieciach. Można też sprawdzić prywatny adres IP ręcznie, gdy drukarka jest poza skanowanym zakresem. Studio zapamiętuje adresy w obrębie wydania, po aktualizacji skanuje ponownie i pokazuje tylko drukarki, które niedawno odpowiedziały. Zakończone wydruki z kilku wykrytych drukarek trafiają do oddzielnych kolejek i wymagają potwierdzenia materiałów.
+W **Ustawienia → Informacje o drukarce → Wyszukaj drukarki LAN** program szuka urządzeń w lokalnych podsieciach. Można też sprawdzić prywatny adres IP ręcznie, gdy drukarka jest poza skanowanym zakresem. Studio zapamiętuje adresy w obrębie wydania, po aktualizacji skanuje ponownie i pokazuje tylko drukarki, które niedawno odpowiedziały. Każdy automatycznie zaimportowany wydruk zachowuje przypisanie do swojej drukarki i wymaga potwierdzenia materiałów.
 
 | Drukarki rozpoznawane przez Studio | Warunek odczytu |
 |---|---|
 | **Creality K1**: K1, K1C, K1C 2025, K1 Max, K1 SE i inne modele zgłaszające nazwę zaczynającą się od `K1` | Drukarka musi udostępniać historię wydruków i bieżący stan przez lokalne API na porcie 7125, 7126 lub 4408. Starsza K1C może zostać rozpoznana przez port 9999; połączenie z tym profilem wymaga potwierdzenia. |
 | **Pozostałe Creality**: rodziny K2, K3, Ender, CR, Sermoon, Hi, SparkX oraz urządzenia zgłaszające nazwę zaczynającą się od `Creality` | Ten sam warunek API. Samo rozpoznanie nazwy modelu nie oznacza, że dany firmware udostępnia potrzebne dane. Studio nie obiecuje pełnej obsługi każdego modelu z tych rodzin. |
 | **Anycubic Kobra 3, Kobra S1, Kobra 3 Max, Kobra 3 V2, Kobra 4, Kobra S1 Max i Kobra X** (`modelId` 20024–20030) | Włącz tryb LAN na ekranie drukarki. Studio rozpoznaje fabryczne HTTP 18910 i próbuje odczytu przez MQTT/TLS 9883. Zakres danych i możliwość połączenia zależą od firmware; na części modeli, zwłaszcza Kobra X, może być wymagany certyfikat klienta slicera, którego Studio nie pobiera ani nie przechowuje. |
+| **Snapmaker U1**, **Elegoo Neptune 4, 4 Pro, 4 Plus, 4 Max i OrangeStorm Giga**, inne drukarki z lokalnym Moonrakerem | Studio odczytuje bieżące zadanie z API na porcie 7125 lub przez lokalny serwer HTTP na porcie 80. Do automatycznego importu zakończonych wydruków potrzebny jest moduł historii Moonrakera. |
+| **PrusaLink, Bambu Lab, Flashforge, Elegoo Centauri Carbon** | Studio może wykryć urządzenie podczas skanowania LAN. Zakres tej integracji obejmuje wykrycie, a automatyczny import historii z ich fabrycznych protokołów pozostaje niedostępny. |
 
-Komputer i drukarka muszą być w tej samej sieci, bez izolacji urządzeń w Wi-Fi gościnnym. Do odczytu historii Creality nie jest wymagany dostęp `root` ani stale otwarty Creality Print, jeśli drukarka udostępnia wskazane API. W Anycubic tryb LAN odłącza funkcje chmurowe i zdalne sterowanie aplikacją producenta; przed jego włączeniem sprawdź wersję firmware na ekranie drukarki. Do samego monitorowania nie trzeba zostawiać otwartego slicera. Plik `.3mf` z **Anycubic Slicer Next** jest potrzebny tylko wtedy, gdy chcesz wczytać oszacowanie zużycia każdego filamentu dla wielokolorowego wydruku. Możesz też wpisać masy ręcznie.
+Komputer i drukarka muszą być w tej samej sieci, bez izolacji urządzeń w Wi-Fi gościnnym. Do odczytu historii Creality nie jest wymagany dostęp `root` ani stale otwarty Creality Print, jeśli drukarka udostępnia wskazane API. W Anycubic tryb LAN odłącza funkcje chmurowe i zdalne sterowanie aplikacją producenta; przed jego włączeniem sprawdź wersję firmware na ekranie drukarki. Do samego monitorowania nie trzeba zostawiać otwartego slicera. Gdy urządzenie nie udostępnia podziału zużycia na filamenty, przypisz materiały i masy podczas rozliczenia.
 
 Zakres danych zależy od firmware. Jeśli odczyt historii albo stanu nie działa, sprawdź IP, tryb LAN, zaporę i dostępność API. Przy rozliczaniu zawsze potwierdź przypisanie filamentów oraz masy. Studio nie wysyła poleceń rozpoczęcia druku.
-Rozpoznawanie modeli Anycubic sprawdzono na odpowiedziach testowych. Obsługa wydruków i zużycia filamentu na każdym fizycznym egzemplarzu oraz wersji firmware wymaga próby na drukarce. Starsze Kobra 2 Pro/Plus/Max i drukarki Photon używają innych interfejsów; Studio nie obsługuje ich automatycznego monitorowania. Plik 3MF z slicera lub ręczne przypisanie materiałów pozostaje dostępne, gdy drukarka nie raportuje rozbicia na filamenty.
+Rozpoznawanie modeli Anycubic sprawdzono na odpowiedziach testowych. Obsługa wydruków i zużycia filamentu na każdym fizycznym egzemplarzu oraz wersji firmware wymaga próby na drukarce. Starsze Kobra 2 Pro/Plus/Max i drukarki Photon używają innych interfejsów; Studio nie obsługuje ich automatycznego monitorowania. Gdy drukarka nie raportuje rozbicia, przypisz materiały przy rozliczeniu.
+
+## Metadane slicerów
+
+Studio odczytuje dostępne dane z pliku przypisanego do zadania przez drukarkę. Obsługuje komentarze G-code z Creality Print, Anycubic Slicer Next, Orca Slicer, UltiMaker Cura, PrusaSlicer, Bambu Studio, Simplify3D, SuperSlicer, FlashPrint, QIDI Studio i Elegoo Slicer. Rozpoznaje także nagłówek FlashPrint GX oraz oszacowanie zużycia w jednopłytowym 3MF zapisanym po krojeniu, o ile połączenie z drukarką udostępnia taki plik.
+
+Każdy slot z danymi slicera może otrzymać osobną kartę filamentu i masę. Jeżeli plik podaje samą długość, gramy trzeba podać przy rozliczeniu, chyba że profil zawiera również średnicę i gęstość. Przy przerwanym druku użyj ilości faktycznie zużytej. Pliki Prusa `.bgcode` i projekty 3MF bez planu po krojeniu wymagają ręcznego ustalenia ilości w karcie wydruku.
 
 ## Wymagania
 
@@ -86,6 +99,10 @@ Jeśli instalator zgłosi błąd, okno pozostanie otwarte do naciśnięcia klawi
 Podstawowego instalatora użyj tylko raz. Przy kolejnych wydaniach otwórz **Ustawienia → Aktualizacja programu → Sprawdź aktualizacje**. Studio sprawdzi najnowsze wydanie GitHub, pobierze podpisany pakiet aktualizacji i poprosi o potwierdzenie instalacji. Program zachowuje lokalną konfigurację, token oraz kolejkę. Przed zmianą zrób kopię arkusza Google. Nie podmieniaj ręcznie pojedynczych plików w folderze programu.
 
 Jeśli Studio pokaże ostrzeżenie o starszym Apps Script, pobierz plik `.gs` z najnowszego wydania i wklej jego kod do **istniejącego** projektu. W **Wdróż → Zarządzaj wdrożeniami** edytuj dotychczasowe wdrożenie aplikacji internetowej, wybierz nową wersję kodu i zatwierdź. Zachowasz dotychczasowy adres `/exec` zapisany w arkuszu i Studio. Nie twórz drugiego magazynu.
+
+Nowsze wydanie Apps Script ogranicza odczyty podczas odświeżania magazynu i może potwierdzić aktualność bez odsyłania całej listy. Aby skorzystać ze zmian po stronie Google, zaktualizuj wdrożenie według powyższych kroków. Układ arkusza pozostaje taki sam.
+
+Jeśli pierwszy odczyt trwa długo, w **Ustawienia → Diagnostyka połączeń → Odczyt danych** odczytasz osobno czas oczekiwania na monitor i czas odczytu wraz z zapisem danych.
 
 Jeżeli okno Studio nie działa, użyj `SERWIS.cmd`. Opcja 3 sprawdza aktualizacje z GitHub bez uruchamiania okna; opcja 4 pokazuje wynik. Jeśli wydanie nie jest jeszcze na GitHub, opcja 1 pozwala wskazać pobrany podpisany ZIP. Plik `.zip.sig` z tego samego wydania umieść obok ZIP.
 
