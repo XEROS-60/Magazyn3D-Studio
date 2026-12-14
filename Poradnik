@@ -1,0 +1,58 @@
+# Poradnik Magazyn 3D Studio
+
+## Zacznij od dodania filamentu
+
+1. W Studio otwórz **Magazyn szpul → Nowy filament**. Możesz też wybrać **Menu magazynu → Nowy filament**.
+2. Wpisz nazwę, producenta, materiał i kolor. Podaj liczbę szpul oraz **masę netto filamentu na jednej szpuli** w gramach. Dla dwóch szpul po 1000 g wpisz 2 sztuki i 1000 g.
+3. Opcjonalnie podaj cenę za 1 kg, wagę pustej szpuli, adres produktu lub bezpośredni adres zdjęcia. Zapisz kartę, a w Studio wybierz **Odśwież**, jeśli nowa karta jeszcze się nie wyświetla.
+4. Jeśli ten sam filament ma już kartę, otwórz **Karta / operacje → Przyjmij dostawę** i dopisz kolejne szpule. Osobną kartę warto założyć, gdy chcesz prowadzić zapas oddzielnie, np. dla innego koloru.
+
+## Operacje na kartach filamentów
+
+W **Magazynie szpul** wyszukaj kartę po ID, nazwie, producencie albo kolorze. Możesz filtrować po materiale. Otwórz **Karta / operacje** lub skorzystaj z przycisku **Zużycie** bezpośrednio na karcie.
+
+- **Zarejestruj zużycie**. Wpisz gramy zużyte poza rozliczeniem wydruku, np. przy próbach lub czyszczeniu dyszy. Jeśli te gramy zostały już rozliczone z wydrukiem, pomiń ręczne odjęcie.
+- **Przyjmij dostawę**. Podaj liczbę nowych szpul i masę netto jednej szpuli.
+- **Inwentaryzacja**. Dodaj do spisu wszystkie szpule danej karty. Dla otwartej szpuli wpisz wagę brutto oraz tarę, czyli wagę pustej szpuli. Dla fabrycznie zapakowanej podaj masę nominalną filamentu. Dla ponownie zapakowanej odejmij też masę opakowania. Porównaj stan przed i po zapisie. Przykład dla otwartej szpuli: 640 g brutto − 200 g tary = 440 g filamentu.
+- **Ustaw wagę pustej szpuli**. Zapisz zmierzoną tarę używaną przy ważeniu. W **Kalibracji** możesz osobno zapisać ważenie przed otwarciem i po otwarciu oraz oszacować tarę na podstawie masy nominalnej. Zachowaj rzeczywistą tarę, jeśli została zważona.
+- **Wycofaj puste szpule**. Wpisz liczbę pustych szpul do usunięcia z ewidencji. Jeśli na szpuli nadal jest materiał, skoryguj stan przez inwentaryzację.
+- **Zmień cenę** lub **Zmień zdjęcie**. Zapisz zmianę w formularzu. Widok zdjęcia albo kolorowej ikony wybierzesz lokalnie na karcie w Studio.
+- **Cofnij ostatnią operację**. Sprawdź operację proponowaną przez formularz i potwierdź, jeśli na pewno chcesz odwrócić jej zapis.
+
+Zapas wyświetlany między inwentaryzacjami jest szacunkowy. W arkuszu Google wpisz próg niskiego zapasu jako procent w komórce **Ustawienia!B2**. Dobierz co najmniej 10 g dla najmniejszej używanej szpuli. Dla 1 kg to 1%, a dla 250 g to 4%. Przed dłuższym wydrukiem warto zważyć szpulę, jeżeli stan jest blisko potrzebnej ilości.
+
+## Obsługa magazynu z telefonu
+
+1. Otwórz w przeglądarce adres swojego wdrożenia Apps Script kończący się na **/exec**. Możesz zapisać ten adres jako zakładkę lub skrót na ekranie głównym. Jeśli używasz etykiet QR magazynu, zeskanuj kod odpowiedniej karty.
+2. Wpisz **klucz dostępu do magazynu**. Opcja zapamiętania działa w przeglądarce, w której się logujesz. Na urządzeniu współdzielonym wyłącz tę opcję i użyj przycisku **Wyloguj** po zakończeniu.
+3. Z menu głównego możesz dodać nowy filament, wyszukać kartę i wykonać wszystkie operacje opisane wyżej. Zapis trafia do wspólnego arkusza Google. Studio zobaczy zmianę przy kolejnym odświeżeniu.
+4. Przycisk **Wydruki K1C – rozlicz zużycie** otwiera kolejkę rozliczeń K1C. Wybierz filament, sprawdź gramy i zatwierdź albo pomiń pozycję. Rozliczenia wielomateriałowe i wydruki Anycubic obsługuj w zakładce **Wydruki / rozliczenia** na komputerze.
+
+Do formularzy przez telefon potrzebujesz połączenia z internetem. Monitor drukarek, plan projektu, konserwacja, kalkulator i eksport są dostępne w Studio na Windows.
+
+## Drukarki, pulpit i rozliczenia
+
+1. W **Ustawienia → Informacje o drukarce** użyj **Wyszukaj drukarki LAN** lub **Dodaj ręcznie**, jeśli dany model tego wymaga. Dla drukarek w LAN połącz komputer i drukarkę z tą samą siecią prywatną. Szczegóły konfiguracji modeli znajdziesz w README projektu.
+2. Dla Anycubic w trybie chmurowym wybierz **Anycubic Cloud → Połącz z Anycubic Cloud**. Zaloguj się na stronie producenta i kliknij **Rozpocznij odczyt**. Na **Pulpicie** sprawdzisz drukarkę, plik, postęp i miniaturę, jeżeli chmura ją udostępnia.
+3. Podczas druku możesz wcześniej przypisać kartę do wydruku lub do kilku slotów. Przypisanie jest zapisywane jako wybór do późniejszego rozliczenia. Zostaw Studio lub monitor w zasobniku włączony, aby zapisać wykryty wydruk.
+4. W **Wydruki / rozliczenia** sprawdź nazwę pliku i drukarkę. Wybierz materiały dla poszczególnych slotów, zweryfikuj ilości i kliknij **Potwierdź i odejmij** albo **Pomiń bez odjęcia**. Plan slicera jest szacunkiem. Jeśli brakuje podziału, dodaj filamenty i uzupełnij gramy ręcznie.
+5. W historii rozliczeń możesz filtrować wydruki i sprawdzić materiał, zużycie oraz koszt. **Niski zapas** i bieżące drukowanie zobaczysz na **Pulpicie**.
+
+Gdy Google chwilowo nie odpowiada, Studio pokazuje ostatnie dostępne dane i przechowuje oczekujące operacje w **Kolejce offline**. Po przywróceniu połączenia sprawdź wynik synchronizacji przed ponownym wpisywaniem tej samej operacji.
+
+## Plan, projekty, zakupy i koszty
+
+- **Plan i projekty → Plan wydruków**. Dodaj pozycję i przypisz materiały oraz przewidywane gramy. Rezerwacja pomaga sprawdzić dostępność. Zapas zmienia się przy rozliczeniu lub operacji magazynowej.
+- **Plan i projekty → Zakupy**. Sprawdź braki i dostępne zamienniki przed zamówieniem.
+- **Plan i projekty → Projekty**. Grupuj planowane i zapisane wydruki według projektu, żeby kontrolować jego koszty i zużycie.
+- **Eksport do Excela** w zakładce **Plan i projekty** zapisuje migawkę do pliku XLSX. Zmiany w tym pliku pozostają w pliku.
+- **Statystyki** pokazują zapasy i historię zużycia. W **Kalkulatorze kosztów** wybierz materiał i wpisz gramy, czas druku, pobór mocy, cenę energii oraz dodatkowe koszty. Sprawdź, czy cena filamentu na karcie nadal odpowiada Twojemu zakupowi.
+
+## Konserwacja i ustawienia
+
+- **Konserwacja**. Ustaw odstępy dla czynności, oznacz pracę jako wykonaną i sprawdź datę kolejnego terminu. Przypomnienia działają także przy schowanym oknie.
+- **Synchronizacja i diagnostyka**. Sprawdź stan Google, drukarki, wykrycie slicera i dzienniki. Użyj **Synchronizuj**, by zlecić odświeżenie. **Test środowiska F011** służy wyłącznie do sprawdzenia rozliczania na karcie testowej.
+- **Interfejs i wydajność**. Zmień motyw, ustaw animacje i margines kontroli zapasu albo schowaj Studio do zasobnika.
+- **Kopie zapasowe**. Sprawdź ostatnią kopię lokalną, wykonaj i zweryfikuj nową lub otwórz folder kopii. Harmonogram kopii arkusza Google można włączyć zgodnie z README. Do odtworzenia danych skorzystaj z instrukcji przywracania.
+- **Bezpieczeństwo**. W ustawieniach możesz odzyskać kod magazynu, ponownie połączyć Studio z Google, zarządzać zapamiętanymi komputerami i sprawdzić integralność programu.
+- **Aktualizacja programu**. Wybierz **Sprawdź aktualizacje** albo wskaż podpisany ZIP. Plik ZIP i jego podpis SIG trzymaj w tym samym folderze. Komunikat o nowszej wersji Apps Script oznacza osobną aktualizację kodu w Twoim projekcie Google.
