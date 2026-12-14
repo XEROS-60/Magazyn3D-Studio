@@ -26,7 +26,7 @@ Zapas wyświetlany między inwentaryzacjami jest szacunkowy. W arkuszu Google wp
 1. Otwórz w przeglądarce adres swojego wdrożenia Apps Script kończący się na **/exec**. Możesz zapisać ten adres jako zakładkę lub skrót na ekranie głównym. Jeśli używasz etykiet QR magazynu, zeskanuj kod odpowiedniej karty.
 2. Wpisz **klucz dostępu do magazynu**. Opcja zapamiętania działa w przeglądarce, w której się logujesz. Na urządzeniu współdzielonym wyłącz tę opcję i użyj przycisku **Wyloguj** po zakończeniu.
 3. Z menu głównego możesz dodać nowy filament, wyszukać kartę i wykonać wszystkie operacje opisane wyżej. Zapis trafia do wspólnego arkusza Google. Studio zobaczy zmianę przy kolejnym odświeżeniu.
-4. Przycisk **Wydruki K1C – rozlicz zużycie** otwiera kolejkę rozliczeń K1C. Wybierz filament, sprawdź gramy i zatwierdź albo pomiń pozycję. Rozliczenia wielomateriałowe i wydruki Anycubic obsługuj w zakładce **Wydruki / rozliczenia** na komputerze.
+4. Przycisk **Wydruki / rozliczenia** otwiera wspólną kolejkę wydruków. Nazwa modelu pojawia się przy zadaniu, jeśli drukarka ją przekazała. Wybierz filamenty, sprawdź gramy i zatwierdź albo pomiń pozycję. Przycisk **Dodaj filament** pozwala podzielić zużycie między kilka kart. Ta wersja formularza wymaga wdrożenia Apps Script 10.5.12.
 
 Do formularzy przez telefon potrzebujesz połączenia z internetem. Monitor drukarek, plan projektu, konserwacja, kalkulator i eksport są dostępne w Studio na Windows.
 
