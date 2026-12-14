@@ -2,7 +2,7 @@
 
 Magazyn filamentów i rozliczanie wydruków na Windows z własnym arkuszem Google Sheets. Program łączy lokalne okno Studio, formularze w Apps Script i lekki monitor działający w zasobniku. Opisy zmian poszczególnych wydań znajdują się w sekcji **Releases**.
 
-[**Funkcje programu**](#funkcje-programu) · [**Instrukcja**](#instrukcja) · [**Zgodność i informacje techniczne**](#zgodność-i-informacje-techniczne)
+[**Poradnik obsługi na komputerze i telefonie**](PORADNIK.md) · [**Funkcje programu**](#funkcje-programu) · [**Instrukcja**](#instrukcja) · [**Zgodność i informacje techniczne**](#zgodność-i-informacje-techniczne)
 
 ## Funkcje programu
 
@@ -29,7 +29,7 @@ Magazyn filamentów i rozliczanie wydruków na Windows z własnym arkuszem Googl
 ### Konserwacja, interfejs i ustawienia
 
 - **Konserwacja** prowadzi harmonogram wykonania prac. Można zmienić odstępy, oznaczyć pracę jako wykonaną i otrzymywać przypomnienia w Windows także przy schowanym oknie.
-- **Interfejs** ma jasny i ciemny motyw oraz animacje startu i widoków z własnym przełącznikiem. Animacja startowa pokazuje kolorowe szpule z magazynu i sygnalizuje stan połączeń przez maksymalnie 20 sekund. Przy pierwszym otwarciu na danym profilu okno Studio pojawia się bez animacji startowej. Sygnały stanu logo działają niezależnie od przełącznika animacji.
+- **Interfejs** ma jasny i ciemny motyw, delikatnie animowane tło inspirowane stołem drukarki oraz przejścia między zakładkami i widokami. Animacja startowa pokazuje kolorowe szpule z magazynu i sygnalizuje stan połączeń przez maksymalnie 20 sekund. Przy pierwszym otwarciu na danym profilu okno Studio pojawia się bez animacji startowej. Sygnały stanu logo działają niezależnie od przełącznika animacji.
 - **Diagnostyka** pokazuje stan Google, drukarek, wykrycia slicera, kolejki i czasu odczytu. Można ręcznie zlecić synchronizację, otworzyć dziennik i wykonać próbne rozliczenie na wydzielonej karcie testowej F011.
 - **Kopie i przywracanie** obejmują kopię lokalną, sprawdzenie jej plików oraz podgląd przed odtworzeniem. Kopie arkusza Google można włączyć osobno.
 - **Bezpieczeństwo i aktualizacje** obejmują sprawdzanie integralności plików, rejestr bezpieczeństwa, ponowne połączenie z magazynem i zarządzanie zapisanymi połączeniami. Aktualizator sprawdza podpis paczki i uruchomienie programu, a po nieudanym starcie próbuje przywrócić poprzednie podpisane wydanie. Studio powiadamia także o nowszym Apps Script dostępnym w wydaniu GitHuba.
@@ -47,7 +47,7 @@ Magazyn filamentów i rozliczanie wydruków na Windows z własnym arkuszem Googl
 
 #### 1. Przygotuj pliki
 
-Z wydania **10.5.28** w **Releases** pobierz podstawowy [Magazyn3D_Instalator_v10_5_28.zip](https://github.com/XEROS-60/Magazyn3D-Studio/releases/download/instalatorv10.5.28/Magazyn3D_Instalator_v10_5_28.zip) i rozpakuj całą paczkę do nowego folderu. Ten instalator służy do pierwszej instalacji; kolejne wersje pobierzesz już z poziomu Studio. W folderze znajdują się `INSTALUJ.cmd`, kod magazynu Google `Magazyn3D_AppsScript_uniwersalny_10_5_5.gs` oraz podpisana paczka Studio. Nie uruchamiaj `INSTALUJ.cmd` bez rozpakowania wszystkich plików. Instalacja odbywa się na Twoim zwykłym koncie Windows; nie wybieraj „Uruchom jako administrator”.
+Z wydania **10.5.28** w **Releases** pobierz podstawowy [Magazyn3D_Instalator_v10_5_28.zip](https://github.com/XEROS-60/Magazyn3D-Studio/releases/download/instalatorv10.5.28/Magazyn3D_Instalator_v10_5_28.zip) i rozpakuj całą paczkę do nowego folderu. Ten instalator służy do pierwszej instalacji; kolejne wersje pobierzesz już z poziomu Studio. W folderze znajdują się `INSTALUJ.cmd`, kod magazynu Google `Magazyn3D_AppsScript_uniwersalny_10_5_12.gs` oraz podpisana paczka Studio. Nie uruchamiaj `INSTALUJ.cmd` bez rozpakowania wszystkich plików. Instalacja odbywa się na Twoim zwykłym koncie Windows; nie wybieraj „Uruchom jako administrator”.
 
 SHA-256 paczki instalacyjnej: `3c37374dd81395d6717aa85368ef3b6629195be9c1318bbf0884ba8d48066077`.
 
@@ -55,7 +55,7 @@ Instalator sprawdza SHA-256 paczki Studio (`3cddb3b34585a77b535a2e99fa267854a617
 
 #### 2. Utwórz własny magazyn Google
 
-1. Na swoim koncie Google utwórz **nowy, pusty arkusz**. Otwórz w nim **Rozszerzenia → Apps Script**. Zastąp całą domyślną zawartość `Code.gs` kodem z pliku `Magazyn3D_AppsScript_uniwersalny_10_5_5.gs` i zapisz projekt. Nie wklejaj tego kodu do komórek arkusza.
+1. Na swoim koncie Google utwórz **nowy, pusty arkusz**. Otwórz w nim **Rozszerzenia → Apps Script**. Zastąp całą domyślną zawartość `Code.gs` kodem z pliku `Magazyn3D_AppsScript_uniwersalny_10_5_12.gs` i zapisz projekt. Nie wklejaj tego kodu do komórek arkusza.
 2. W edytorze Apps Script dodaj tymczasowy plik skryptu `Start.gs`, wklej poniższe funkcje i zapisz. To dzięki nim uruchomisz konfigurację z menu funkcji edytora:
 
    ```javascript
@@ -64,7 +64,7 @@ Instalator sprawdza SHA-256 paczki Studio (`3cddb3b34585a77b535a2e99fa267854a617
    function wlaczKopie() { instalujKopieZapasowe_(); }
    ```
 
-3. Z listy funkcji wybierz `pierwszaKonfiguracja` i uruchom ją **jako właściciel arkusza**. Zatwierdź wymagane uprawnienia tylko dla własnego projektu. Poczekaj na zakończenie bez błędu i komunikat `MAGAZYN GOTOWY` w dzienniku wykonania. Znajdź w nim `KLUCZ DOSTĘPU DO MAGAZYNU` i zapisz ten **64 znakowy klucz szesnastkowy** prywatnie. To jedyny klucz wpisywany podczas pierwszej instalacji Windows. Nie generuj ani nie wklejaj tokenu drukarki lub synchronizacji. Skrypt sam tworzy karty magazynu, ustawia strefę arkusza na `Europe/Warsaw` i ustawienia formuł na `en_US`; nie zmieniaj ich podczas instalacji. Powstaje też karta `Wydruki K1C` ze starszą nazwą techniczną — nie oznacza to, że musisz mieć tę drukarkę. Jeśli konfiguracja zakończyła się prawidłowo, ale nie zapisałeś klucza, uruchom `odzyskajKlucz` i zapisz `NOWY KLUCZ DOSTĘPU`; poprzedni klucz stanie się nieważny.
+3. Z listy funkcji wybierz `pierwszaKonfiguracja` i uruchom ją **jako właściciel arkusza**. Zatwierdź wymagane uprawnienia tylko dla własnego projektu. Poczekaj na zakończenie bez błędu i komunikat `MAGAZYN GOTOWY` w dzienniku wykonania. Znajdź w nim `KLUCZ DOSTĘPU DO MAGAZYNU` i zapisz ten **64 znakowy klucz szesnastkowy** prywatnie. To jedyny klucz wpisywany podczas pierwszej instalacji Windows. Nie generuj ani nie wklejaj tokenu drukarki lub synchronizacji. Skrypt sam tworzy karty magazynu, ustawia strefę arkusza na `Europe/Warsaw` i ustawienia formuł na `en_US`; nie zmieniaj ich podczas instalacji. Powstaje też karta **Wydruki**. Jeśli konfiguracja zakończyła się prawidłowo, ale nie zapisałeś klucza, uruchom `odzyskajKlucz` i zapisz `NOWY KLUCZ DOSTĘPU`; poprzedni klucz stanie się nieważny.
 4. W **Ustawienia projektu → Właściwości skryptu** sprawdź `M3_SHEET_ID` i `SEC_ACCESS_HASH`. Pierwsza wartość ma być identyfikatorem tego arkusza z adresu między `/d/` a `/edit`; druga jest skrótem klucza, **nie** samym kluczem. `SEC_SYNC_HASHES` powstanie dopiero po połączeniu programu Windows z magazynem. Nie wpisuj żadnego z tych sekretów ręcznie ani nie dodawaj tokenu drukarki. Jeśli wszystkie karty powstały, ale brakuje tylko `M3_SHEET_ID`, możesz wpisać identyfikator ręcznie. Jeśli konfiguracja przerwała się wcześniej lub brakuje kart, nie uruchamiaj jej ponownie na częściowo wypełnionym arkuszu: sprawdź błąd i rozpocznij od nowego pustego arkusza.
 5. Jeśli chcesz codziennych kopii arkusza, uruchom `wlaczKopie` jako właściciel i zatwierdź ewentualne dodatkowe uprawnienia. Następnie **usuń tymczasowy `Start.gs` i poczekaj na zapis projektu przed wdrożeniem**. Nie udostępniaj wdrożenia zawierającego te funkcje pomocnicze.
 6. Wybierz **Wdróż → Nowe wdrożenie**, jako typ wybierz **Aplikacja internetowa**. Ustaw **Uruchamiaj jako: ja** oraz **Kto ma dostęp: każdy, także bez logowania** i zatwierdź wdrożenie. To pozwala monitorowi Windows wysłać własne żądanie z kluczem magazynu; sam arkusz pozostaje prywatny. Jeśli konto Google nie udostępnia dostępu anonimowego, ta metoda synchronizacji nie zadziała na tym koncie. Skopiuj adres wdrożenia kończący się na `/exec` i wpisz **wyłącznie ten adres** do komórki `B4` na karcie `Ustawienia` nowego arkusza. Zapisz zmianę. Instrukcja ustawień wdrożenia jest też w [dokumentacji Google](https://developers.google.com/apps-script/guides/web).
@@ -94,7 +94,26 @@ Jeśli instalator zgłosi błąd, okno pozostanie otwarte do naciśnięcia klawi
 
 Do rozliczania AMS HT, AMS 3H, AMS 3P i pozostałych podajników z rozszerzoną numeracją wdroż aktualny Apps Script z wydania Studio. Monitor odbiera aktualizacje podczas druku. Zadanie wykonane w całości podczas braku połączenia może pozostać niezarejestrowane. Masy każdego koloru i ilość odpadu trzeba potwierdzić przy rozliczeniu.
 
+#### Anycubic Cloud
+
+1. Dodaj drukarki do swojego konta w aplikacji Anycubic. Na drukarkach zostaw włączone połączenie z chmurą producenta.
+2. W Studio wybierz **Ustawienia → Informacje o drukarce → Połączenie drukarek Anycubic → Anycubic Cloud → Połącz z Anycubic Cloud**.
+3. Zaloguj się na stronie Anycubic otwartej przez program. Po powrocie do panelu chmury kliknij **Rozpocznij odczyt**. Pierwsze dane mogą pojawić się po około minucie.
+4. Przed zmianą trybu zakończ bieżące wydruki. Aby wrócić do połączenia lokalnego, wybierz **LAN** w Studio i przełącz drukarkę zgodnie z jej instrukcją.
+
+Studio odczytuje dane z sesji webowej Anycubic. Dostępność firmware, postępu i planu materiałów zależy od danych zwracanych przez chmurę. Zużycie potwierdzasz w **Wydruki / rozliczenia**. Zostaw Studio w zasobniku podczas druku, żeby program mógł wykryć zadanie. Gdy sesja przestanie działać, wybierz **Połącz z Anycubic Cloud** i zaloguj się ponownie.
+
+#### Dodawanie Anycubic Kobra 4 i Kobra S1 Max przez LAN
+
+1. Na ekranie każdej drukarki otwórz **Ustawienia → Sieć → Tryb LAN** i włącz ten tryb. Sprawdź adres IPv4 wyświetlany na ekranie. Po włączeniu trybu LAN funkcje chmurowe producenta stają się niedostępne. [Instrukcja Kobra 4](https://wiki.anycubic.com/en/fdm-3d-printer/kobra-4-combo/lan-connection-guide) · [Instrukcja Kobra S1 Max](https://wiki.anycubic.com/en/fdm-3d-printer/kobra-s1-max-combo/lan-connection-guide)
+2. W Studio wybierz **Wyszukaj drukarki LAN**. Jeśli którejś brakuje, wpisz jej adres i wybierz **Sprawdź IP**. Gdy pojawi się na liście, wybierz **Połącz wybraną**. Powtórz dla drugiej drukarki.
+3. Jeżeli Studio nadal nie widzi drukarki po IP, sprawdź z tego samego komputera, czy pojawia się w sekcji LAN programu Anycubic Slicer Next. W PowerShell możesz sprawdzić dostęp do usługi wykrywania poleceniem `Test-NetConnection -ComputerName ADRES_IP_DRUKARKI -Port 18910 -InformationLevel Quiet`. Wynik `False` oznacza, że komputer nie zestawił połączenia z tym portem. Jeśli drukarka jest widoczna, lecz odczyt stanu nie działa, sprawdź w ten sam sposób port `9883` i odczytaj komunikat Studio.
+
+Wykrycie uruchomionego slicera i odczyt drukarki są sprawdzane osobno. Studio może odczytywać drukarkę przy zamkniętym slicerze, jeśli drukarka udostępnia lokalne API.
+
 ### Codzienna obsługa
+
+Jeśli w starszym arkuszu pozostała nazwa dedykowana jednemu modelowi, po wdrożeniu nowego Apps Script właściciel arkusza może uruchomić funkcję `ujednolicNazweArkuszaWydrukow`. Funkcja zmienia nazwę istniejącej karty na **Wydruki**, zachowując historię i odwołania w arkuszu.
 
 - **Rozlicz wydruk.** W **Wydruki / rozliczenia** wybierz kartę dla każdego użytego filamentu, sprawdź gramy i zatwierdź odjęcie. Przy przerwanym druku wpisz ilość faktycznie zużytą. Przed ważnym wydrukiem zważ szpulę, jeśli dostępny zapas jest bliski planowanemu zużyciu.
 - **Ustaw próg niskiego zapasu.** Wpisz procent masy nominalnej w komórce `Ustawienia!B2`. Przyjmij próg odpowiadający co najmniej **10 g na najmniejszej używanej szpuli**. Dla 1 kg to minimum 1%, a dla 250 g minimum 4%.
@@ -104,7 +123,7 @@ Do rozliczania AMS HT, AMS 3H, AMS 3P i pozostałych podajników z rozszerzoną 
 
 Podstawowego instalatora użyj tylko raz. Przy kolejnych wydaniach otwórz **Ustawienia → Aktualizacja programu → Sprawdź aktualizacje**. Studio sprawdzi najnowsze wydanie GitHub, pobierze podpisany pakiet aktualizacji i poprosi o potwierdzenie instalacji. Program zachowuje lokalną konfigurację, token oraz kolejkę. Przed zmianą zrób kopię arkusza Google. Nie podmieniaj ręcznie pojedynczych plików w folderze programu.
 
-Jeśli Studio pokaże ostrzeżenie o starszym Apps Script, pobierz plik `.gs` z najnowszego wydania i wklej jego kod do **istniejącego** projektu. W **Wdróż → Zarządzaj wdrożeniami** edytuj dotychczasowe wdrożenie aplikacji internetowej, wybierz nową wersję kodu i zatwierdź. Zachowasz dotychczasowy adres `/exec` zapisany w arkuszu i Studio. Nie twórz drugiego magazynu.
+Jeśli Studio pokaże ostrzeżenie o starszym Apps Script, pobierz plik `.gs` z najnowszego wydania i wklej jego kod do **istniejącego** projektu. Po zapisaniu zmian w **Wdróż → Zarządzaj wdrożeniami** edytuj dotychczasowe wdrożenie aplikacji internetowej, wybierz nową wersję kodu i zatwierdź. Zachowasz dotychczasowy adres `/exec` zapisany w arkuszu i Studio. Nie twórz drugiego magazynu.
 
 Nowsze wydanie Apps Script ogranicza odczyty podczas odświeżania magazynu i może potwierdzić aktualność bez odsyłania całej listy. Aby skorzystać ze zmian po stronie Google, zaktualizuj wdrożenie według powyższych kroków. Układ arkusza pozostaje taki sam.
 
