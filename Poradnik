@@ -26,9 +26,19 @@ Zapas wyświetlany między inwentaryzacjami jest szacunkowy. W arkuszu Google wp
 1. Otwórz w przeglądarce adres swojego wdrożenia Apps Script kończący się na **/exec**. Możesz zapisać ten adres jako zakładkę lub skrót na ekranie głównym. Jeśli używasz etykiet QR magazynu, zeskanuj kod odpowiedniej karty.
 2. Wpisz **klucz dostępu do magazynu**. Opcja zapamiętania działa w przeglądarce, w której się logujesz. Na urządzeniu współdzielonym wyłącz tę opcję i użyj przycisku **Wyloguj** po zakończeniu.
 3. Z menu głównego możesz dodać nowy filament, wyszukać kartę i wykonać wszystkie operacje opisane wyżej. Zapis trafia do wspólnego arkusza Google. Studio zobaczy zmianę przy kolejnym odświeżeniu.
-4. Przycisk **Wydruki / rozliczenia** otwiera wspólną kolejkę wydruków. Nazwa modelu pojawia się przy zadaniu, jeśli drukarka ją przekazała. Wybierz filamenty, sprawdź gramy i zatwierdź albo pomiń pozycję. Przycisk **Dodaj filament** pozwala podzielić zużycie między kilka kart. Ta wersja formularza wymaga wdrożenia Apps Script 10.5.12.
+4. Przycisk **Wydruki / rozliczenia** otwiera wspólną kolejkę wydruków. Nazwa modelu pojawia się przy zadaniu, jeśli drukarka ją przekazała. Wybierz filamenty, sprawdź gramy i zatwierdź albo pomiń pozycję. Przycisk **Dodaj filament** pozwala podzielić zużycie między kilka kart. Ta wersja formularza wymaga wdrożenia Apps Script 10.5.13.
 
 Do formularzy przez telefon potrzebujesz połączenia z internetem. Monitor drukarek, plan projektu, konserwacja, kalkulator i eksport są dostępne w Studio na Windows.
+
+## Pulpit i szybki spis na telefonie
+
+Po zalogowaniu otwórz **Pulpit**, aby zobaczyć niski zapas, ostatnie operacje i liczbę wydruków do rozliczenia. Stamtąd przejdziesz do menu magazynu i szybkiego spisu.
+
+1. Wybierz **Szybki spis**, a następnie kartę filamentu. Możesz też zeskanować dotychczasowy kod QR karty i wybrać **Szybki spis** bezpośrednio z formularza. Formularz pokaże wszystkie sztuki zarejestrowane na tej karcie.
+2. Uzupełnij masę dla otwartych szpul albo sprawdź wartość nominalną zamkniętych. Zaznacz **Potwierdzam pomiar tej szpuli** przy każdej pozycji.
+3. Kliknij **Zapisz spis tej karty** i wybierz następny filament. Nieukończoną kartę możesz dokończyć później, jeśli strona pozostaje otwarta. Zmianę liczby sztuk wykonaj w pełnej inwentaryzacji.
+
+W formularzu otwartym wewnątrz Studio zaznacz **Zapamiętaj logowanie w Studio** przy wpisywaniu klucza. Program zachowa sesję na tym profilu Windows. Możesz ją zakończyć przyciskiem **Wyloguj** lub unieważnić po stronie magazynu.
 
 ## Drukarki, pulpit i rozliczenia
 
@@ -43,6 +53,7 @@ Gdy Google chwilowo nie odpowiada, Studio pokazuje ostatnie dostępne dane i prz
 ## Plan, projekty, zakupy i koszty
 
 - **Plan i projekty → Plan wydruków**. Dodaj pozycję i przypisz materiały oraz przewidywane gramy. Rezerwacja pomaga sprawdzić dostępność. Zapas zmienia się przy rozliczeniu lub operacji magazynowej.
+- **Plan i projekty → Sprawdź zapas**. Wpisz gramy z slicera dla każdego slotu albo otwórz kontrolę bezpośrednio z zaplanowanego zadania. Wybierz konkretną szpulę lub pozwól Studio dobrać wolną sztukę. Jeśli brakuje aktualnych pomiarów, najpierw zważ szpulę.
 - **Plan i projekty → Zakupy**. Sprawdź braki i dostępne zamienniki przed zamówieniem.
 - **Plan i projekty → Projekty**. Grupuj planowane i zapisane wydruki według projektu, żeby kontrolować jego koszty i zużycie.
 - **Eksport do Excela** w zakładce **Plan i projekty** zapisuje migawkę do pliku XLSX. Zmiany w tym pliku pozostają w pliku.
